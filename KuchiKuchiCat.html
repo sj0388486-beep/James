@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#ffb45c">
+<title>ကူကျီကူကျီ ကြောင်လေး</title>
+<style>
+:root{--cream:#fff5e8;--orange:#ff9f43;--brown:#70401f;--pink:#ff6fae}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,"Noto Sans Myanmar",sans-serif;background:linear-gradient(180deg,#b7dcff 0%,#fce2d2 48%,#9bd88a 100%);color:var(--brown);display:flex;justify-content:center;padding:18px}
+.app{width:min(100%,430px);min-height:calc(100vh - 36px);border:4px solid #fff;border-radius:30px;background:rgba(255,250,242,.88);box-shadow:0 12px 35px #70401f30;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px}
+h1{font-size:25px;margin:4px 0 0;color:#8a4c20}
+.sub{font-size:13px;color:#946b4b}
+.status{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#fff;border-radius:15px;padding:9px 7px;text-align:center;font-size:12px;box-shadow:0 2px 8px #70401f12}
+.track{height:8px;background:#f1e2d3;border-radius:10px;margin-top:6px;overflow:hidden}
+.fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#ffb34d,#ff7e4e);width:80%;transition:width .25s}
+.scene{width:100%;flex:1;min-height:280px;border-radius:24px;background:linear-gradient(#b4dfff 0%,#f9d7d1 58%,#a6d78e 58%,#78bd68 100%);display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden}
+.sun{position:absolute;right:24px;top:22px;font-size:42px}
+.cloud{position:absolute;left:18px;top:42px;font-size:36px;opacity:.9}
+.cat{font-size:clamp(110px,35vw,165px);filter:drop-shadow(0 8px 5px #70401f30);animation:bob 2.3s ease-in-out infinite;z-index:1;user-select:none}
+.cat.sleep{animation:none;transform:rotate(-8deg)}
+.speech{z-index:2;background:#fff;border-radius:18px;padding:10px 14px;margin-top:4px;font-size:15px;box-shadow:0 3px 10px #70401f18;text-align:center}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+button{border:0;border-radius:16px;padding:13px 5px;background:#fff;color:#74451f;font:600 14px system-ui,"Noto Sans Myanmar",sans-serif;box-shadow:0 3px 8px #70401f18;cursor:pointer}
+button:active{transform:scale(.97)}
+button span{display:block;font-size:24px;margin-bottom:4px}
+.note{font-size:11px;color:#9b8069;text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+<main class="app">
+  <h1>🐾 ကူကျီကူကျီ 🧡</h1>
+  <div class="sub">သင့်ရဲ့ လိမ္မော်ရောင်ကြောင်လေး</div>
+  <section class="status">
+    <div class="stat">ပျော်ရွှင်မှု<div id="happyText">100%</div><div class="track"><div id="happy" class="fill"></div></div></div>
+    <div class="stat">ဗိုက်ပြည့်မှု<div id="foodText">80%</div><div class="track"><div id="food" class="fill"></div></div></div>
+    <div class="stat">အားအင်<div id="energyText">90%</div><div class="track"><div id="energy" class="fill"></div></div></div>
+  </section>
+  <section class="scene">
+    <div class="sun">☀️</div><div class="cloud">☁️</div>
+    <div id="cat" class="cat" role="img" aria-label="လိမ္မော်ရောင်ကြောင်">🐈</div>
+    <div id="speech" class="speech">မင်္ဂလာပါ! ကူကျီကူကျီပါ 😻</div>
+  </section>
+  <section class="buttons">
+    <button onclick="feed()"><span>🐟</span>အစာကျွေး</button>
+    <button onclick="pet()"><span>💗</span>ပွတ်သပ်</button>
+    <button onclick="sleepCat()"><span>😴</span>အိပ်စေ</button>
+  </section>
+  <div class="note">ခလုတ်တွေကိုနှိပ်ပြီး ကြောင်လေးနဲ့ ကစားပါ။<br>အခြေအနေတွေကို ဒီဖုန်းထဲမှာ သိမ်းထားပါတယ်။</div>
+</main>
+<script>
+const defaults={happy:100,food:80,energy:90};
+let s={...defaults};
+try{const old=JSON.parse(localStorage.getItem("kuchi-cat-state")||"null");if(old)s={...s,...old}}catch(e){}
+function clamp(n){return Math.max(0,Math.min(100,n))}
+function save(){try{localStorage.setItem("kuchi-cat-state",JSON.stringify(s))}catch(e){}}
+function draw(){
+ for(const k of ["happy","food","energy"]){document.getElementById(k).style.width=s[k]+"%";document.getElementById(k+"Text").textContent=s[k]+"%"}
+}
+function say(t,emoji="🐈"){document.getElementById("speech").textContent=t+" "+emoji}
+function feed(){s.food=clamp(s.food+20);s.happy=clamp(s.happy+4);say("စားလို့ဝသွားပြီ။ ကျေးဇူးတင်ပါတယ်!","😻");draw();save()}
+function pet(){s.happy=clamp(s.happy+12);say("ပွတ်သပ်ပေးလို့ အရမ်းပျော်တယ်!","💕");draw();save()}
+function sleepCat(){s.energy=clamp(s.energy+15);document.getElementById("cat").classList.add("sleep");document.getElementById("cat").textContent="😴";say("ကူကျီကူကျီ အိပ်နေပြီ...","💤");draw();save();setTimeout(()=>{document.getElementById("cat").classList.remove("sleep");document.getElementById("cat").textContent="🐈"},3500)}
+draw();
+</script>
+</body>
+</html>
